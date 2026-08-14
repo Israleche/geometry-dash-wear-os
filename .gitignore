@@ -1,0 +1,15 @@
+# APKs (no subir binarios al repo)
+*.apk
+*.idsig
+
+# Directorios de trabajo de apktool
+gd_patch/
+decompiled/
+
+# Herramientas descargadas
+apktool.jar
+uber-apk-signer.jar
+
+# Sistema
+.DS_Store
+Thumbs.db
