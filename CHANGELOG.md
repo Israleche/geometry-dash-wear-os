@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial public release.
 
+### Changed
+
+- All documentation, scripts, and comments translated to English.
+- Documentation files renamed to English names (`01-prerequisites.md`,
+  `02-diagnose-watch.md`, `03-obtain-apk.md`, `04-patch-apk.md`,
+  `05-install.md`).
+
 ### Added
 
 - Complete step-by-step tutorial to install Geometry Dash 2.11 (32-bit) on

@@ -1,22 +1,22 @@
 <#
 .SYNOPSIS
-    Instala un APK en un reloj Wear OS por ADB y verifica que corra.
+    Installs an APK on a Wear OS watch over ADB and verifies it runs.
 
 .DESCRIPTION
-    Instala el APK en el dispositivo ADB especificado, lanza la app y verifica
-    que el proceso esté vivo y sin crashes.
+    Installs the APK on the specified ADB device, launches the app, and
+    verifies the process is alive and free of crashes.
 
 .PARAMETER ApkPath
-    Ruta al APK firmado (ej. Geometry_Dash_2.11-patched-aligned-debugSigned.apk).
+    Path to the signed APK (e.g. Geometry_Dash_2.11-patched-aligned-debugSigned.apk).
 
 .PARAMETER Serial
-    Serial del dispositivo ADB (reloj). Si se omite, usa el unico dispositivo conectado.
+    ADB device serial (the watch). If omitted, uses the only connected device.
 
 .PARAMETER Package
-    Nombre del paquete a verificar. Por defecto: com.robtopx.geometryjump.
+    Package name to verify. Defaults to com.robtopx.geometryjump.
 
 .PARAMETER Activity
-    Actividad principal a lanzar. Por defecto: com.robtopx.geometryjump/.GeometryJump.
+    Main activity to launch. Defaults to com.robtopx.geometryjump/.GeometryJump.
 
 .EXAMPLE
     .\install-to-watch.ps1 -ApkPath .\Geometry_Dash_2.11-patched-aligned-debugSigned.apk
@@ -37,15 +37,15 @@ $ErrorActionPreference = "Stop"
 function Get-Adb {
     $cmd = Get-Command adb -ErrorAction SilentlyContinue
     if ($cmd) { return $cmd.Source }
-    throw "adb no encontrado. Descarga platform-tools desde https://developer.android.com/tools/releases/platform-tools"
+    throw "adb not found. Download platform-tools from https://developer.android.com/tools/releases/platform-tools"
 }
 
 function Get-TargetSerial {
     param([string]$Serial, [string]$Adb)
     if (-not [string]::IsNullOrEmpty($Serial)) { return $Serial }
     $devices = & $Adb devices | Select-String -Pattern "device$"
-    if ($devices.Count -eq 0) { throw "No hay dispositivos ADB conectados." }
-    if ($devices.Count -gt 1) { throw "Hay varios dispositivos. Especifica -Serial." }
+    if ($devices.Count -eq 0) { throw "No ADB devices connected." }
+    if ($devices.Count -gt 1) { throw "Multiple devices found. Specify -Serial." }
     return ($devices[0] -split "\s+")[0]
 }
 
@@ -53,36 +53,36 @@ try {
     $adb = Get-Adb
     $target = Get-TargetSerial -Serial $Serial -Adb $adb
 
-    Write-Host "==> Instalando en $target ..."
+    Write-Host "==> Installing on $target ..."
     & $adb -s $target install -r $ApkPath
-    if ($LASTEXITCODE -ne 0) { throw "Fallo la instalacion." }
+    if ($LASTEXITCODE -ne 0) { throw "Installation failed." }
 
-    Write-Host "==> Verificando paquete..."
+    Write-Host "==> Verifying package..."
     $pkg = & $adb -s $target shell pm list packages | Select-String $Package
-    if (-not $pkg) { throw "El paquete $Package no esta instalado." }
+    if (-not $pkg) { throw "The package $Package is not installed." }
     Write-Host "OK: $pkg"
 
-    Write-Host "==> Lanzando app..."
+    Write-Host "==> Launching app..."
     & $adb -s $target shell am start -n $Activity
     Start-Sleep -Seconds 8
 
-    Write-Host "==> Verificando proceso..."
+    Write-Host "==> Verifying process..."
     $proc = & $adb -s $target shell ps -A | Select-String $Package
-    if (-not $proc) { throw "El proceso no esta corriendo (posible crash)." }
-    Write-Host "OK: proceso vivo -> $proc"
+    if (-not $proc) { throw "The process is not running (possible crash)." }
+    Write-Host "OK: process alive -> $proc"
 
-    Write-Host "==> Revisando errores fatales..."
+    Write-Host "==> Checking for fatal errors..."
     $fatal = & $adb -s $target logcat -d | Select-String "FATAL|AndroidRuntime"
     if ($fatal) {
-        Write-Warning "Se encontraron errores en logcat:"
+        Write-Warning "Errors found in logcat:"
         $fatal | Select-Object -Last 10
     }
     else {
-        Write-Host "OK: sin errores fatales."
+        Write-Host "OK: no fatal errors."
     }
 
     Write-Host ""
-    Write-Host "Instalacion completada y verificada."
+    Write-Host "Installation completed and verified."
 }
 catch {
     Write-Error $_

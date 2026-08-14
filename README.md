@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Tutorial verificado para instalar Geometry Dash 2.11 (32-bit) en un Galaxy Watch 5 Pro / Wear OS</strong><br/>
-  <sub>Parchea <code>targetSdkVersion</code> 16 → 24 con apktool y firma con uber-apk-signer</sub>
+  <strong>Verified tutorial to install Geometry Dash 2.11 (32-bit) on a Galaxy Watch 5 Pro / Wear OS</strong><br/>
+  <sub>Patches <code>targetSdkVersion</code> 16 → 24 with apktool and signs with uber-apk-signer</sub>
 </p>
 
 <p align="center">
@@ -16,123 +16,123 @@
 
 ---
 
-## ¿Por qué es necesario este tutorial?
+## Why this tutorial is needed
 
-El Galaxy Watch 5 Pro tiene una limitación técnica doble que impide instalar Geometry Dash de forma normal:
+The Galaxy Watch 5 Pro has a double technical restriction that prevents installing Geometry Dash normally:
 
-1. **Es un reloj solo de 32 bits** (`armeabi-v7a`). Las versiones modernas de Geometry Dash (2.2+) se compilan **solo para arm64**, así que no pueden ejecutarse.
-2. **Corre Android 16** (SDK 36), que exige que las apps apunten a `targetSdkVersion >= 24`. La última versión de 32 bits (2.1/2.11) apunta a SDK 16, demasiado antigua.
+1. **It is a 32-bit only watch** (`armeabi-v7a`). Modern Geometry Dash builds (2.2+) are compiled **arm64 only**, so they cannot run.
+2. **It runs Android 16** (SDK 36), which requires apps to target `targetSdkVersion >= 24`. The last 32-bit build (2.1/2.11) targets SDK 16, too old.
 
-La solución es **parchear el `targetSdkVersion`** de la versión 2.11 (la última compatible con 32 bits) y firmarla de nuevo. Este tutorial te guía paso a paso.
+The solution is to **patch the `targetSdkVersion`** of the 2.11 build (the last one compatible with 32-bit) and re-sign it. This tutorial guides you step by step.
 
-> **Estado:** ✅ Verificado el 2026-08-14 en un Galaxy Watch 5 Pro (SM-R920) con Android 16. El juego corre estable.
-
----
-
-## Requisitos previos
-
-| Requisito | Detalle |
-|-----------|---------|
-| Reloj | Galaxy Watch 5 Pro (SM-R920) u otro Wear OS 32-bit |
-| PC | Windows con PowerShell 7+ |
-| ADB | Platform-tools de Android |
-| Java | JDK 17+ (para apktool) |
-| Herramientas | apktool + uber-apk-signer (se descargan en el tutorial) |
-| APK | Geometry Dash 2.11 (32-bit) — ver [docs/03-obtener-apk.md](docs/03-obtener-apk.md) |
-
-> **Nota legal:** Este tutorial es para instalar una copia de Geometry Dash que **ya posees** (comprada en Google Play/Steam) en un dispositivo adicional. No promueve la piratería ni distribuye el juego.
+> **Status:** ✅ Verified on 2026-08-14 on a Galaxy Watch 5 Pro (SM-R920) running Android 16. The game runs stable.
 
 ---
 
-## Guía rápida (resumen)
+## Prerequisites
 
-1. **Diagnostica tu reloj** — confirma que es 32-bit → [docs/02-diagnosticar-reloj.md](docs/02-diagnosticar-reloj.md)
-2. **Obtén el APK 2.11** (32-bit) → [docs/03-obtener-apk.md](docs/03-obtener-apk.md)
-3. **Parchea el targetSdkVersion** con apktool → [docs/04-parchear-apk.md](docs/04-parchear-apk.md)
-4. **Instala en el reloj** por ADB → [docs/05-instalar.md](docs/05-instalar.md)
+| Requirement | Detail |
+|-------------|--------|
+| Watch | Galaxy Watch 5 Pro (SM-R920) or another 32-bit Wear OS watch |
+| PC | Windows with PowerShell 7+ |
+| ADB | Android platform-tools |
+| Java | JDK 17+ (for apktool) |
+| Tools | apktool + uber-apk-signer (downloaded in the tutorial) |
+| APK | Geometry Dash 2.11 (32-bit) — see [docs/03-obtain-apk.md](docs/03-obtain-apk.md) |
 
-O usa los scripts automatizados en [`scripts/`](scripts/).
-
----
-
-## Guía detallada
-
-| Paso | Documento |
-|------|-----------|
-| 1. Requisitos y herramientas | [docs/01-prerequisitos.md](docs/01-prerequisitos.md) |
-| 2. Diagnosticar el reloj (ABI/SDK) | [docs/02-diagnosticar-reloj.md](docs/02-diagnosticar-reloj.md) |
-| 3. Obtener el APK 2.11 | [docs/03-obtener-apk.md](docs/03-obtener-apk.md) |
-| 4. Parchear el targetSdkVersion | [docs/04-parchear-apk.md](docs/04-parchear-apk.md) |
-| 5. Instalar y verificar | [docs/05-instalar.md](docs/05-instalar.md) |
-| Solución de problemas | [docs/troubleshooting.md](docs/troubleshooting.md) |
+> **Legal note:** This tutorial is for installing a copy of Geometry Dash that you **already own** (bought on Google Play/Steam) on an additional device. It does not promote piracy or distribute the game.
 
 ---
 
-## Scripts automatizados
+## Quick start (summary)
 
-| Script | Función |
-|--------|---------|
-| [`scripts/patch-apk.ps1`](scripts/patch-apk.ps1) | Parchea el targetSdkVersion de un APK y lo firma |
-| [`scripts/install-to-watch.ps1`](scripts/install-to-watch.ps1) | Instala el APK en el reloj y verifica |
+1. **Diagnose your watch** — confirm it is 32-bit → [docs/02-diagnose-watch.md](docs/02-diagnose-watch.md)
+2. **Get the 2.11 APK** (32-bit) → [docs/03-obtain-apk.md](docs/03-obtain-apk.md)
+3. **Patch the targetSdkVersion** with apktool → [docs/04-patch-apk.md](docs/04-patch-apk.md)
+4. **Install on the watch** over ADB → [docs/05-install.md](docs/05-install.md)
+
+Or use the automated scripts in [`scripts/`](scripts/).
 
 ---
 
-## Estructura del proyecto
+## Detailed guide
+
+| Step | Document |
+|------|----------|
+| 1. Prerequisites and tools | [docs/01-prerequisites.md](docs/01-prerequisites.md) |
+| 2. Diagnose the watch (ABI/SDK) | [docs/02-diagnose-watch.md](docs/02-diagnose-watch.md) |
+| 3. Obtain the 2.11 APK | [docs/03-obtain-apk.md](docs/03-obtain-apk.md) |
+| 4. Patch the targetSdkVersion | [docs/04-patch-apk.md](docs/04-patch-apk.md) |
+| 5. Install and verify | [docs/05-install.md](docs/05-install.md) |
+| Troubleshooting | [docs/troubleshooting.md](docs/troubleshooting.md) |
+
+---
+
+## Automated scripts
+
+| Script | Function |
+|--------|----------|
+| [`scripts/patch-apk.ps1`](scripts/patch-apk.ps1) | Patches the targetSdkVersion of an APK and signs it |
+| [`scripts/install-to-watch.ps1`](scripts/install-to-watch.ps1) | Installs the APK on the watch and verifies |
+
+---
+
+## Project structure
 
 ```
 geometry-dash-wear-os/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/        # Plantillas de bug report y feature request
+│   ├── ISSUE_TEMPLATE/        # Bug report and feature request templates
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/
-│       └── validate.yml       # CI: valida sintaxis de los scripts .ps1
+│       └── validate.yml       # CI: validates .ps1 script syntax
 ├── assets/
-│   └── banner.svg             # Banner del README
-├── docs/                      # Guía detallada paso a paso
-│   ├── 01-prerequisitos.md
-│   ├── 02-diagnosticar-reloj.md
-│   ├── 03-obtener-apk.md
-│   ├── 04-parchear-apk.md
-│   ├── 05-instalar.md
+│   └── banner.svg             # README banner
+├── docs/                      # Detailed step-by-step guide
+│   ├── 01-prerequisites.md
+│   ├── 02-diagnose-watch.md
+│   ├── 03-obtain-apk.md
+│   ├── 04-patch-apk.md
+│   ├── 05-install.md
 │   └── troubleshooting.md
-├── scripts/                   # Scripts PowerShell reutilizables
+├── scripts/                   # Reusable PowerShell scripts
 │   ├── patch-apk.ps1
 │   └── install-to-watch.ps1
-├── CHANGELOG.md               # Historial de cambios
+├── CHANGELOG.md               # Change history
 ├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md            # Guía para contribuir
+├── CONTRIBUTING.md            # Contribution guide
 ├── LICENSE                    # MIT
 ├── README.md
-└── SECURITY.md                # Política de seguridad
+└── SECURITY.md                # Security policy
 ```
 
 ---
 
-## Limitaciones y advertencias
+## Limitations and warnings
 
-- **Firma debug:** el APK parcheado se firma con una clave de debug. **No aceptará actualizaciones del Play Store encima** (habría que desinstalar primero).
-- **Seguridad:** descarga el APK solo de fuentes que confíes y **verifícalo siempre** (integridad ZIP + antivirus) antes de instalarlo.
-- **Permisos:** al ser una app antigua, algunos permisos (estado del teléfono) pueden no activarse, pero el gameplay central funciona.
-- **Pantalla redonda:** es una app landscape fullscreen; se ve pequeña en la pantalla redonda del reloj pero es jugable.
-
----
-
-## Contribuir
-
-¿Encontraste un bug, tienes una idea o quieres mejorar los scripts? ¡Tu ayuda es bienvenida!
-
-- Reporta un problema → [Issues](https://github.com/Israleche/geometry-dash-wear-os/issues)
-- Comparte ideas y preguntas → [Discussions](https://github.com/Israleche/geometry-dash-wear-os/discussions)
-- Guía para contribuir → [CONTRIBUTING.md](CONTRIBUTING.md)
-- Código de conducta → [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- Política de seguridad → [SECURITY.md](SECURITY.md)
+- **Debug signature:** the patched APK is signed with a debug key. **It will not accept Play Store updates on top of it** (you'd have to uninstall first).
+- **Security:** download the APK only from sources you trust and **always verify it** (ZIP integrity + antivirus) before installing.
+- **Permissions:** as an old app, some permissions (phone state) may not activate, but core gameplay works.
+- **Round screen:** it's a landscape fullscreen app; it renders small on the round watch screen but is playable.
 
 ---
 
-## Licencia
+## Contributing
 
-Este tutorial es de dominio público bajo la [licencia MIT](LICENSE). El juego Geometry Dash es propiedad de **RobTop Games**.
+Found a bug, have an idea, or want to improve the scripts? Your help is welcome!
+
+- Report a problem → [Issues](https://github.com/Israleche/geometry-dash-wear-os/issues)
+- Share ideas and questions → [Discussions](https://github.com/Israleche/geometry-dash-wear-os/discussions)
+- Contribution guide → [CONTRIBUTING.md](CONTRIBUTING.md)
+- Code of conduct → [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Security policy → [SECURITY.md](SECURITY.md)
 
 ---
 
-*Generado y verificado con ❤️ — 2026-08-14*
+## License
+
+This tutorial is released under the [MIT license](LICENSE). The Geometry Dash game is owned by **RobTop Games**.
+
+---
+
+*Generated and verified with ❤️ — 2026-08-14*

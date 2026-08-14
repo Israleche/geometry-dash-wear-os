@@ -1,4 +1,4 @@
-# Solución de problemas
+# Troubleshooting
 
 ## `INSTALL_FAILED_DEPRECATED_SDK_VERSION`
 
@@ -6,60 +6,60 @@
 App package must target at least SDK version 24, but found 16
 ```
 
-**Causa:** el APK apunta a un `targetSdkVersion` demasiado bajo para tu Android.
+**Cause:** the APK targets a `targetSdkVersion` too low for your Android.
 
-**Solución:** parchea el `targetSdkVersion` a 24 (Paso 4) y vuelve a firmar.
+**Fix:** patch the `targetSdkVersion` to 24 (Step 4) and re-sign.
 
 ---
 
 ## `INSTALL_FAILED_NO_MATCHING_ABIS`
 
-**Causa:** el APK no incluye librerías para la arquitectura de tu reloj (arm64 vs armeabi-v7a).
+**Cause:** the APK does not include libraries for your watch's architecture (arm64 vs armeabi-v7a).
 
-**Solución:** usa la versión **2.11** que incluye `lib/armeabi-v7a/`. Las versiones 2.2+ son solo arm64 y no corren en relojes 32-bit.
+**Fix:** use the **2.11** build that includes `lib/armeabi-v7a/`. The 2.2+ builds are arm64 only and won't run on 32-bit watches.
 
 ---
 
 ## `adb: device '...' not found` / `unauthorized`
 
-**Causa:** el reloj no está conectado o no aceptó la depuración.
+**Cause:** the watch is not connected or did not accept debugging.
 
-**Solución:**
-- Conecta el reloj por USB y acepta el aviso **"¿Permitir depuración USB?"**.
-- Verifica con `adb devices -l`.
-- Si está `unauthorized`, revoca y vuelve a autorizar.
-
----
-
-## El juego se abre y se cierra (crash)
-
-**Causa:** posible incompatibilidad de permisos o de la app con Android moderno.
-
-**Soluciones:**
-- Revisa `adb logcat -d | Select-String "FATAL|AndroidRuntime"` para ver el error exacto.
-- Prueba con `targetSdkVersion 24` (no más alto) para minimizar cambios de comportamiento.
-- Asegúrate de que el APK esté firmado con v2/v3 (uber-apk-signer lo hace).
+**Fix:**
+- Connect the watch over USB and accept the **"Allow USB debugging?"** prompt.
+- Verify with `adb devices -l`.
+- If it's `unauthorized`, revoke and re-authorize.
 
 ---
 
-## No puedo actualizar el juego desde Play Store
+## The game opens and closes (crash)
 
-**Causa:** el APK parcheado está firmado con una clave de debug, distinta a la firma oficial.
+**Cause:** possible permission incompatibility or app incompatibility with modern Android.
 
-**Solución:** para actualizar, **desinstala** la versión parcheada y reinstala desde Play Store (perderás el progreso local).
-
----
-
-## El juego se ve pequeño en la pantalla redonda
-
-**Causa:** es una app landscape fullscreen diseñada para pantallas de teléfono.
-
-**Solución:** es normal. El gameplay es jugable aunque la interfaz se vea pequeña.
+**Fixes:**
+- Check `adb logcat -d | Select-String "FATAL|AndroidRuntime"` for the exact error.
+- Try `targetSdkVersion 24` (not higher) to minimize behavior changes.
+- Make sure the APK is signed with v2/v3 (uber-apk-signer does this).
 
 ---
 
-## El APK descargado no abre como ZIP
+## I can't update the game from the Play Store
 
-**Causa:** descarga corrupta o truncada.
+**Cause:** the patched APK is signed with a debug key, different from the official signature.
 
-**Solución:** vuelve a descargar el APK y verifica su integridad (Paso 3) antes de continuar.
+**Fix:** to update, **uninstall** the patched build and reinstall from the Play Store (you'll lose local progress).
+
+---
+
+## The game looks small on the round screen
+
+**Cause:** it's a landscape fullscreen app designed for phone screens.
+
+**Fix:** this is normal. The gameplay is playable even though the UI looks small.
+
+---
+
+## The downloaded APK won't open as a ZIP
+
+**Cause:** corrupt or truncated download.
+
+**Fix:** re-download the APK and verify its integrity (Step 3) before continuing.
