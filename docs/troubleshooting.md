@@ -1,5 +1,7 @@
 # Troubleshooting
 
+> **Tested device:** this tutorial was verified and works on a **Galaxy Watch 5 Pro (SM-R920)** running Android 16. If you hit an issue on a different watch, open an issue with your model so we can track compatibility.
+
 ## `INSTALL_FAILED_DEPRECATED_SDK_VERSION`
 
 ```

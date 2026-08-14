@@ -17,6 +17,9 @@ Initial public release.
 - Documentation files renamed to English names (`01-prerequisites.md`,
   `02-diagnose-watch.md`, `03-obtain-apk.md`, `04-patch-apk.md`,
   `05-install.md`).
+- Tutorial generalized to cover **any 32-bit Wear OS watch**, with the
+  **Galaxy Watch 5 Pro (SM-R920)** documented as the tested and verified
+  device.
 
 ### Added
 

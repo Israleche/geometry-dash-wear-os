@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Verified tutorial to install Geometry Dash 2.11 (32-bit) on a Galaxy Watch 5 Pro / Wear OS</strong><br/>
+  <strong>Verified tutorial to install Geometry Dash 2.11 (32-bit) on Wear OS smartwatches</strong><br/>
   <sub>Patches <code>targetSdkVersion</code> 16 → 24 with apktool and signs with uber-apk-signer</sub>
 </p>
 
@@ -18,14 +18,24 @@
 
 ## Why this tutorial is needed
 
-The Galaxy Watch 5 Pro has a double technical restriction that prevents installing Geometry Dash normally:
+Most Wear OS smartwatches have a double technical restriction that prevents installing Geometry Dash normally:
 
-1. **It is a 32-bit only watch** (`armeabi-v7a`). Modern Geometry Dash builds (2.2+) are compiled **arm64 only**, so they cannot run.
-2. **It runs Android 16** (SDK 36), which requires apps to target `targetSdkVersion >= 24`. The last 32-bit build (2.1/2.11) targets SDK 16, too old.
+1. **They are 32-bit only** (`armeabi-v7a`). Modern Geometry Dash builds (2.2+) are compiled **arm64 only**, so they cannot run.
+2. **They run modern Android** (SDK 28+), which requires apps to target `targetSdkVersion >= 24`. The last 32-bit build (2.1/2.11) targets SDK 16, too old.
 
 The solution is to **patch the `targetSdkVersion`** of the 2.11 build (the last one compatible with 32-bit) and re-sign it. This tutorial guides you step by step.
 
-> **Status:** ✅ Verified on 2026-08-14 on a Galaxy Watch 5 Pro (SM-R920) running Android 16. The game runs stable.
+> **Status:** ✅ Tested and working on 2026-08-14 on a **Galaxy Watch 5 Pro (SM-R920)** running Android 16. The game runs stable. The same steps apply to any 32-bit Wear OS watch.
+
+---
+
+## Compatible watches
+
+This tutorial works on any **32-bit Wear OS** watch. Confirmed and tested on:
+
+- ✅ **Galaxy Watch 5 Pro (SM-R920)** — Android 16 — verified working
+
+Other 32-bit Wear OS watches (Galaxy Watch 4/5, older TicWatch models, etc.) should work with the same steps. See [docs/02-diagnose-watch.md](docs/02-diagnose-watch.md) to confirm your watch is 32-bit.
 
 ---
 
@@ -33,7 +43,7 @@ The solution is to **patch the `targetSdkVersion`** of the 2.11 build (the last 
 
 | Requirement | Detail |
 |-------------|--------|
-| Watch | Galaxy Watch 5 Pro (SM-R920) or another 32-bit Wear OS watch |
+| Watch | Any 32-bit Wear OS watch (e.g. Galaxy Watch 5 Pro) |
 | PC | Windows with PowerShell 7+ |
 | ADB | Android platform-tools |
 | Java | JDK 17+ (for apktool) |

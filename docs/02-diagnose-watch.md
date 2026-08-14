@@ -1,6 +1,6 @@
 # Step 2 — Diagnose the watch (ABI and SDK)
 
-Before downloading anything, confirm your watch is **32-bit only**. This determines which Geometry Dash version you need.
+Before downloading anything, confirm your watch is **32-bit only**. This determines which Geometry Dash version you need. This tutorial was tested and works on a **Galaxy Watch 5 Pro (SM-R920)**, but the same steps apply to any 32-bit Wear OS watch.
 
 ## Diagnostic commands
 

@@ -4,7 +4,7 @@ Before you start, make sure you have everything you need.
 
 ## Hardware
 
-- **Watch:** Galaxy Watch 5 Pro (SM-R920) or another 32-bit Wear OS watch.
+- **Watch:** any 32-bit Wear OS watch (e.g. Galaxy Watch 5 Pro, Galaxy Watch 4/5, older TicWatch models).
 - **PC:** Windows with PowerShell 7+ (also works on Linux/macOS by adapting the commands).
 - **USB cable** (or wireless ADB) to connect the watch to your PC.
 

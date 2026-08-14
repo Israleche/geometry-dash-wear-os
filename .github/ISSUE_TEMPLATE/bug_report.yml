@@ -44,7 +44,7 @@ body:
     id: watch-model
     attributes:
       label: Watch model
-      description: e.g. Galaxy Watch 5 Pro (SM-R920), Galaxy Watch 4, etc.
+      description: e.g. Galaxy Watch 5 Pro (SM-R920), Galaxy Watch 4, TicWatch Pro 3, etc.
     validations:
       required: true
   - type: input

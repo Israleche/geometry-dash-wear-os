@@ -15,6 +15,6 @@
   <rect x="0" y="294" width="1200" height="6" fill="url(#accent)"/>
   <text x="600" y="120" font-family="Fira Code, Consolas, monospace" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2">GEOMETRY DASH</text>
   <text x="600" y="170" font-family="Fira Code, Consolas, monospace" font-size="30" font-weight="600" fill="#00e5ff" text-anchor="middle" letter-spacing="4">ON WEAR OS</text>
-  <text x="600" y="225" font-family="Fira Code, Consolas, monospace" font-size="20" fill="#a8c0c8" text-anchor="middle">Galaxy Watch 5 Pro · 32-bit · targetSdkVersion 16 → 24</text>
-  <text x="600" y="262" font-family="Fira Code, Consolas, monospace" font-size="15" fill="#5f7d8a" text-anchor="middle">Tutorial verificado · apktool + uber-apk-signer + ADB</text>
+  <text x="600" y="225" font-family="Fira Code, Consolas, monospace" font-size="20" fill="#a8c0c8" text-anchor="middle">32-bit smartwatches · targetSdkVersion 16 → 24</text>
+  <text x="600" y="262" font-family="Fira Code, Consolas, monospace" font-size="15" fill="#5f7d8a" text-anchor="middle">Tested on Galaxy Watch 5 Pro · apktool + uber-apk-signer + ADB</text>
 </svg>
