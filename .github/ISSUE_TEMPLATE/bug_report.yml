@@ -1,0 +1,88 @@
+name: Bug Report
+description: Report a problem with the tutorial, scripts, or installation steps
+title: "[BUG] <short summary>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report! Please fill out the
+        sections below so we can reproduce the issue quickly.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear, one-sentence description of what is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: List the exact steps that trigger the bug.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened. Include the full error message if any.
+    validations:
+      required: true
+  - type: input
+    id: watch-model
+    attributes:
+      label: Watch model
+      description: e.g. Galaxy Watch 5 Pro (SM-R920), Galaxy Watch 4, etc.
+    validations:
+      required: true
+  - type: input
+    id: android-version
+    attributes:
+      label: Android / Wear OS version
+      description: Shown in Settings > About watch.
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step failed?
+      options:
+        - Prerequisites / setup
+        - Diagnosing the watch (ABI/SDK)
+        - Obtaining the APK
+        - Patching the APK (apktool)
+        - Installing (ADB)
+        - Running the game
+        - A script in scripts/
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots
+      description: Paste relevant console output (adb, apktool, logcat) or attach a screenshot.
+      render: text
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have reviewed the tutorial before running it.
+          required: true
+        - label: I have searched existing issues for duplicates.
+          required: true
+        - label: I own a legitimate copy of Geometry Dash.
+          required: true

@@ -1,0 +1,102 @@
+# ============================================================================
+# Geometry Dash Wear OS CI: PowerShell syntax validation
+# ============================================================================
+# This workflow runs the official PowerShell parser over every .ps1 script
+# in scripts/ to catch syntax errors before they reach users. It runs on
+# Windows (the target platform) with both Windows PowerShell 5.1 and
+# PowerShell 7.
+# ============================================================================
+name: validate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:    # allow manual triggering from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  powershell-syntax-check:
+    name: PowerShell syntax check
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Validate on PowerShell 7
+        shell: pwsh
+        run: |
+          Write-Host '=== PowerShell version ==='
+          $PSVersionTable
+          Write-Host ''
+          $scripts = Get-ChildItem -Path 'scripts' -Filter '*.ps1'
+          if (-not $scripts) {
+            Write-Host 'No .ps1 scripts found in scripts/' -ForegroundColor Yellow
+            exit 0
+          }
+          $failed = $false
+          foreach ($script in $scripts) {
+            Write-Host "=== Parsing $($script.Name) ==="
+            $errors = $null
+            $tokens = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+                $script.FullName,
+                [ref]$tokens,
+                [ref]$errors
+            )
+            if ($errors -and $errors.Count -gt 0) {
+              Write-Host "Found $($errors.Count) parse error(s):" -ForegroundColor Red
+              foreach ($e in $errors) {
+                Write-Host ("  Line {0}, Col {1}: {2}" -f $e.Extent.StartLineNumber, $e.Extent.StartColumnNumber, $e.Message) -ForegroundColor Red
+              }
+              $failed = $true
+            } else {
+              Write-Host "Parse OK. Token count: $($tokens.Count)" -ForegroundColor Green
+            }
+          }
+          if ($failed) { exit 1 }
+          exit 0
+
+      - name: Validate on Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          Write-Host '=== PowerShell version ==='
+          $PSVersionTable
+          Write-Host ''
+          $scripts = Get-ChildItem -Path 'scripts' -Filter '*.ps1'
+          if (-not $scripts) {
+            Write-Host 'No .ps1 scripts found in scripts/' -ForegroundColor Yellow
+            exit 0
+          }
+          $failed = $false
+          foreach ($script in $scripts) {
+            Write-Host "=== Parsing $($script.Name) ==="
+            $errors = $null
+            $tokens = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+                $script.FullName,
+                [ref]$tokens,
+                [ref]$errors
+            )
+            if ($errors -and $errors.Count -gt 0) {
+              Write-Host "Found $($errors.Count) parse error(s):" -ForegroundColor Red
+              foreach ($e in $errors) {
+                Write-Host ("  Line {0}, Col {1}: {2}" -f $e.Extent.StartLineNumber, $e.Extent.StartColumnNumber, $e.Message) -ForegroundColor Red
+              }
+              $failed = $true
+            } else {
+              Write-Host "Parse OK. Token count: $($tokens.Count)" -ForegroundColor Green
+            }
+          }
+          if ($failed) { exit 1 }
+          exit 0
