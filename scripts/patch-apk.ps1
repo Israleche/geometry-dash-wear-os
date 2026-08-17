@@ -4,9 +4,11 @@
     can be installed on modern Android (SDK 36 / Android 16).
 
 .DESCRIPTION
-    Decompiles the APK with apktool, changes targetSdkVersion to 24 in
-    apktool.yml, recompiles, and signs with uber-apk-signer (v1+v2+v3).
-    Produces an APK ready to install on 32-bit Wear OS watches.
+    Decompiles the APK with apktool, raises targetSdkVersion to 24 (the
+    minimum required by Android 16 / SDK 36) in apktool.yml, recompiles,
+    and signs with uber-apk-signer (v1+v2+v3). Produces an APK ready to
+    install on 32-bit Wear OS watches. Works for any original
+    targetSdkVersion below 24 (e.g. 15, 16, 21).
 
 .PARAMETER ApkPath
     Path to the original APK (e.g. Geometry_Dash_2.11.apk).
@@ -69,10 +71,10 @@ try {
     Write-Host "==> Decompiling APK..."
     java -jar $ApktoolJar d -f -o $decompiled $apk.FullName
 
-    Write-Host "==> Editing targetSdkVersion 16 -> 24..."
+    Write-Host "==> Raising targetSdkVersion to 24..."
     $yml = Join-Path $decompiled "apktool.yml"
     $content = Get-Content -LiteralPath $yml -Raw
-    $content = $content -replace "targetSdkVersion:\s*16", "targetSdkVersion: 24"
+    $content = $content -replace "targetSdkVersion:\s*\d+", "targetSdkVersion: 24"
     Set-Content -LiteralPath $yml -Value $content -Encoding UTF8
 
     Write-Host "==> Recompiling APK..."
